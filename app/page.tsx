@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Hero } from "@/components/sections/hero";
 import { UspSection } from "@/components/sections/usp";
 import { ProductShowcase } from "@/components/sections/product-showcase";
@@ -10,6 +11,30 @@ import { WholesaleForm } from "@/components/sections/wholesale-form";
 import { processSteps } from "@/content/process-steps";
 import { galleryImages } from "@/content/gallery";
 import { faqItems } from "@/content/faq";
+
+export const metadata: Metadata = {
+  title: "Xưởng Bánh Hỏi Thanh Phượng — Tươi Mỗi Sáng tại Pleiku",
+  description:
+    "Xưởng bánh hỏi, bánh ướt, bánh bèo truyền thống hơn 20 năm tại Pleiku, Gia Lai. Làm mới mỗi đêm, giao sỉ & lẻ tận nơi. Gọi 0395 637 279.",
+  openGraph: {
+    title: "Xưởng Bánh Hỏi Thanh Phượng — Tươi Mỗi Sáng tại Pleiku",
+    description:
+      "Xưởng bánh hỏi, bánh ướt, bánh bèo truyền thống hơn 20 năm tại Pleiku, Gia Lai. Làm mới mỗi đêm, giao sỉ & lẻ tận nơi. Gọi 0395 637 279.",
+    url: "https://banhhoithanhphuong.vn",
+    images: [
+      {
+        url: "/images/gallery/xuong-san-xuat-toan-canh-01.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Toàn cảnh xưởng bánh hỏi truyền thống Thanh Phượng Pleiku",
+      },
+    ],
+  },
+  alternates: {
+    canonical: "https://banhhoithanhphuong.vn",
+  },
+};
+
 
 /**
  * Trang chủ — Lắp ráp sections theo thứ tự SITE_MAP mục 4

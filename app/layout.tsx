@@ -20,9 +20,33 @@ const beVietnamPro = Be_Vietnam_Pro({
 });
 
 export const metadata: Metadata = {
-  title: "Bánh Hỏi Thanh Phượng — Xưởng bánh hỏi truyền thống Pleiku",
+  metadataBase: new URL("https://banhhoithanhphuong.vn"),
+  title: {
+    template: "%s | Thanh Phượng",
+    default: "Xưởng Bánh Hỏi Thanh Phượng — Tươi Mỗi Sáng tại Pleiku",
+  },
   description:
-    "Xưởng bánh hỏi truyền thống Thanh Phượng tại Pleiku, Gia Lai. Tươi mới mỗi ngày từ năm 2003. Bánh hỏi, bánh ướt, bánh bèo — đặt sỉ giao tận nơi.",
+    "Xưởng bánh hỏi, bánh ướt, bánh bèo truyền thống hơn 20 năm tại Pleiku, Gia Lai. Làm mới mỗi đêm, giao sỉ & lẻ tận nơi. Gọi 0395 637 279.",
+  openGraph: {
+    title: "Xưởng Bánh Hỏi Thanh Phượng — Tươi Mỗi Sáng tại Pleiku",
+    description:
+      "Xưởng bánh hỏi, bánh ướt, bánh bèo truyền thống hơn 20 năm tại Pleiku, Gia Lai. Làm mới mỗi đêm, giao sỉ & lẻ tận nơi. Gọi 0395 637 279.",
+    url: "https://banhhoithanhphuong.vn",
+    siteName: "Thanh Phượng",
+    locale: "vi_VN",
+    type: "website",
+    images: [
+      {
+        url: "/images/gallery/xuong-san-xuat-toan-canh-01.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Toàn cảnh xưởng bánh hỏi truyền thống Thanh Phượng Pleiku",
+      },
+    ],
+  },
+  alternates: {
+    canonical: "/",
+  },
 };
 
 export default function RootLayout({
@@ -33,6 +57,30 @@ export default function RootLayout({
   return (
     <html lang="vi" className={`${beVietnamPro.variable} antialiased`}>
       <body className="min-h-dvh flex flex-col bg-background text-foreground">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "LocalBusiness",
+              "@id": "https://banhhoithanhphuong.vn/#business",
+              "name": "Xưởng bánh hỏi truyền thống Thanh Phượng",
+              "url": "https://banhhoithanhphuong.vn",
+              "telephone": "+84395637279",
+              "image": "https://banhhoithanhphuong.vn/images/gallery/xuong-san-xuat-toan-canh-01.jpg",
+              "foundingDate": "2003",
+              "priceRange": "₫",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "210 Sư Vạn Hạnh",
+                "addressLocality": "Pleiku",
+                "addressRegion": "Gia Lai",
+                "addressCountry": "VN",
+              },
+              "description": "Xưởng sản xuất bánh hỏi, bánh ướt, bánh bèo truyền thống hơn 20 năm tại Pleiku, Gia Lai. Bánh làm mới mỗi đêm, giao sỉ & lẻ tận nơi.",
+            }),
+          }}
+        />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
