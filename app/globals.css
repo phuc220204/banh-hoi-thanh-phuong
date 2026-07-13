@@ -1,0 +1,198 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * DESIGN TOKENS — Bánh Hỏi Thanh Phượng
+ * Source of truth: docs/04-design-system/COLOR_SYSTEM.md mục 5
+ *                  docs/04-design-system/TYPOGRAPHY.md mục 5
+ *
+ * Constraints:
+ *   - NO blue anywhere
+ *   - NO gradient
+ *   - NO glassmorphism
+ *   - Single light theme only (no dark mode)
+ */
+
+@theme inline {
+  /* === FONT === */
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-sans);
+
+  /* === SEMANTIC COLORS (shadcn compatible) === */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* === CUSTOM SEMANTIC COLORS (project-specific) === */
+  --color-background-alt: var(--background-alt);
+  --color-heading: var(--heading);
+
+  /* === PRIMITIVE PALETTE (dùng tiết chế, ưu tiên semantic) === */
+  --color-cream-50: #FBF8F3;
+  --color-cream-100: #F5EFE4;
+  --color-cream-200: #EBE1CF;
+  --color-brown-950: #241A10;
+  --color-brown-900: #35281B;
+  --color-brown-700: #5A4936;
+  --color-brown-500: #8C7961;
+  --color-brown-300: #C9B9A6;
+  --color-leaf-700: #49633C;
+  --color-leaf-600: #5C7A4C;
+  --color-leaf-100: #E9EFE3;
+  --color-rice-200: #EFDFC0;
+  --color-wood-500: #9A7B55;
+  --color-error-600: #A9432F;
+  --color-warning-600: #B07A2A;
+
+  /* === RADIUS (shadcn) === */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* === TYPOGRAPHY SCALE (TYPOGRAPHY.md mục 2 & 5) === */
+  /* Mobile-first; pair with lg:text-{token}-lg for desktop */
+  --font-size-display: 2.125rem;
+  --font-size-display--line-height: 1.15;
+  --font-size-display--letter-spacing: -0.01em;
+  --font-size-display--font-weight: 700;
+
+  --font-size-display-lg: 3.25rem;
+  --font-size-display-lg--line-height: 1.15;
+  --font-size-display-lg--letter-spacing: -0.01em;
+  --font-size-display-lg--font-weight: 700;
+
+  --font-size-h1: 1.875rem;
+  --font-size-h1--line-height: 1.2;
+  --font-size-h1--letter-spacing: -0.01em;
+  --font-size-h1--font-weight: 700;
+
+  --font-size-h1-lg: 2.5rem;
+  --font-size-h1-lg--line-height: 1.2;
+  --font-size-h1-lg--letter-spacing: -0.01em;
+  --font-size-h1-lg--font-weight: 700;
+
+  --font-size-h2: 1.5rem;
+  --font-size-h2--line-height: 1.25;
+  --font-size-h2--font-weight: 600;
+
+  --font-size-h2-lg: 2rem;
+  --font-size-h2-lg--line-height: 1.25;
+  --font-size-h2-lg--font-weight: 600;
+
+  --font-size-h3: 1.1875rem;
+  --font-size-h3--line-height: 1.35;
+  --font-size-h3--font-weight: 600;
+
+  --font-size-h3-lg: 1.375rem;
+  --font-size-h3-lg--line-height: 1.35;
+  --font-size-h3-lg--font-weight: 600;
+
+  --font-size-body-lg: 1.125rem;
+  --font-size-body-lg--line-height: 1.7;
+  --font-size-body-lg--font-weight: 400;
+
+  --font-size-body: 1rem;
+  --font-size-body--line-height: 1.7;
+  --font-size-body--font-weight: 400;
+
+  --font-size-small: 0.875rem;
+  --font-size-small--line-height: 1.5;
+  --font-size-small--font-weight: 400;
+
+  --font-size-eyebrow: 0.8125rem;
+  --font-size-eyebrow--line-height: 1.2;
+  --font-size-eyebrow--font-weight: 600;
+  --font-size-eyebrow--letter-spacing: 0.08em;
+}
+
+/* === SEMANTIC TOKEN VALUES === */
+/* Single theme — NO dark mode (brand constraint) */
+:root {
+  /* Cream — nền */
+  --background: #FBF8F3;       /* cream-50 */
+  --background-alt: #F5EFE4;   /* cream-100 */
+
+  /* Surface */
+  --card: #FFFFFF;              /* white */
+  --card-foreground: #35281B;   /* brown-900 */
+  --popover: #FFFFFF;
+  --popover-foreground: #35281B;
+
+  /* Text */
+  --foreground: #35281B;        /* brown-900 — body text */
+  --heading: #241A10;           /* brown-950 — headings */
+  --muted-foreground: #8C7961; /* brown-500 — text phụ */
+
+  /* Primary — NÂU (COLOR_SYSTEM mục 2: primary là nâu, không phải xanh lá) */
+  --primary: #35281B;           /* brown-900 */
+  --primary-foreground: #FBF8F3; /* cream-50 */
+
+  /* Secondary */
+  --secondary: #F5EFE4;        /* cream-100 */
+  --secondary-foreground: #35281B; /* brown-900 */
+
+  /* Muted */
+  --muted: #F5EFE4;            /* cream-100 */
+
+  /* Accent — LEAF (điểm nhấn, dùng tiết chế ≤10%) */
+  --accent: #5C7A4C;           /* leaf-600 */
+  --accent-foreground: #FFFFFF;
+
+  /* Destructive */
+  --destructive: #A9432F;      /* error-600 — đỏ đất nung ấm */
+
+  /* Border & Input */
+  --border: #E4D9C6;           /* border ấm, KHÔNG dùng xám lạnh mặc định Tailwind */
+  --input: #E4D9C6;
+
+  /* Ring (focus) */
+  --ring: #5C7A4C;             /* leaf-600 — focus ring accessibility */
+
+  /* Radius */
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.7; /* tiếng Việt cần line-height cao hơn vì tầng dấu */
+  }
+  html {
+    @apply font-sans;
+  }
+  /* Heading balance for Vietnamese text */
+  h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
+    color: var(--heading);
+  }
+  /* Tabular nums for phone numbers */
+  [data-tabular-nums] {
+    font-variant-numeric: tabular-nums;
+  }
+}
