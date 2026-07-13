@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { z } from "zod";
-import { CircleCheck, Loader2, Phone } from "lucide-react";
+import { CircleCheck, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { siteConfig } from "@/content/site-config";
@@ -133,7 +133,7 @@ export function WholesaleForm() {
   // === SUCCESS STATE ===
   if (formState === "success") {
     return (
-      <section className="bg-background-alt py-16 lg:py-24">
+      <section className="bg-background py-16 lg:py-24">
         <div className="mx-auto max-w-xl px-4 lg:px-8 text-center">
           <div className="rounded-2xl border border-border bg-white p-8 lg:p-12">
             <div className="mx-auto mb-6 flex size-16 items-center justify-center rounded-full bg-leaf-100">
@@ -166,7 +166,7 @@ export function WholesaleForm() {
 
   // === FORM STATE (idle / loading / error) ===
   return (
-    <section className="bg-background-alt py-16 lg:py-24">
+    <section className="bg-background py-16 lg:py-24">
       <div className="mx-auto max-w-xl px-4 lg:px-8">
         {/* Section Heading */}
         <div className="mb-10 text-center">

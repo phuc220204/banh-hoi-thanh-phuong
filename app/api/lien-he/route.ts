@@ -95,7 +95,7 @@ export async function POST(request: Request) {
       { success: true, data },
       { status: 200 }
     );
-  } catch (error: any) {
+  } catch (error) {
     console.error("API Route /api/lien-he error:", error);
     return NextResponse.json(
       { success: false, error: "Đã xảy ra lỗi hệ thống." },
