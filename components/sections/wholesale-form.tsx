@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { z } from "zod/v4";
+import { z } from "zod";
 import { CircleCheck, Loader2, Phone } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -85,7 +85,7 @@ export function WholesaleForm() {
     };
 
     // Honeypot check — bot điền field "website" → giả thành công
-    if (data.website) {
+    if (data.website && data.website.trim() !== "") {
       setFormState("success");
       return;
     }
@@ -104,10 +104,30 @@ export function WholesaleForm() {
       return;
     }
 
-    // Submit — simulate API call (chưa kết nối API thật)
     setFormState("loading");
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    setFormState("success");
+    try {
+      const response = await fetch("/api/lien-he", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) {
+        throw new Error("API request failed");
+      }
+
+      const resData = await response.json();
+      if (resData.success) {
+        setFormState("success");
+      } else {
+        setFormState("error");
+      }
+    } catch (err) {
+      console.error("Submit wholesale form error:", err);
+      setFormState("error");
+    }
   }
 
   // === SUCCESS STATE ===
